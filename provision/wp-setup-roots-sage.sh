@@ -37,7 +37,7 @@ docker exec -it "${_slug}_php" wp site switch-language ${_locale}
 docker exec -it "${_slug}_php" wp plugin uninstall hello akismet --deactivate
 docker exec -it "${_slug}_php" wp plugin install query-monitor --activate
 docker exec -it "${_slug}_php" wp plugin install wp-sweep --activate
-docker exec -it "${_slug}_php" wp plugin install contact-form-7
+stoutlogicdocker exec -it "${_slug}_php" wp plugin install contact-form-7
 docker exec -it "${_slug}_php" wp plugin install user-role-editor --activate
 docker exec -it "${_slug}_php" wp plugin install seo-by-rank-math
 docker exec -it "${_slug}_php" wp plugin install wordpress-seo
@@ -72,6 +72,3 @@ cd wp-content/themes/ss \
 # Removals.
 find ${_wp_content_dir} -name '.git*' -exec rm -rf {} \;
 rm -rf ${_docker_wordpress_dir} .github CHANGELOG.md LICENSE.md readme.html license.txt wp-config-sample.php wp-setup.php
-
-# Delete itself.
-rm -f wp-setup-roots-sage.sh
